@@ -170,7 +170,8 @@ CreateThread(function()
         for design, at in pairs(waiting) do
             if now - at > 15000 then waiting[design] = nil end
         end
-        Wait(500)
+        -- nobody around in a sweater, check less often
+        Wait((next(want) or next(loaded)) and 500 or 1500)
     end
 end)
 

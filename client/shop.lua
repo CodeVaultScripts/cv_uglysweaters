@@ -69,23 +69,29 @@ local function setBlip(on)
     end
 end
 
+-- spawn range, enter/exit only so nothing runs per frame
 local point = lib.points.new({ coords = shop.coords.xyz, distance = 60.0 })
 
 function point:onEnter() if shopOpen then spawn() end end
 function point:onExit() despawn() end
 
--- no target resource
-function point:nearby()
-    if Bridge.Target ~= 'none' or not shopOpen or not ped then return end
-    local close = self.currentDistance < 2.5
-    if close and not inside then
+-- press E prompt, only when there's no target resource
+if Bridge.Target == 'none' then
+    local prompt = lib.points.new({ coords = shop.coords.xyz, distance = 2.5 })
+
+    function prompt:onEnter()
+        if not shopOpen or not ped then return end
         inside = true
         lib.showTextUI(L('prompt_shop'))
-    elseif not close and inside then
-        inside = false
-        lib.hideTextUI()
     end
-    if close and IsControlJustReleased(0, 38) then OpenShop() end
+
+    function prompt:onExit()
+        if inside then inside = false lib.hideTextUI() end
+    end
+
+    function prompt:nearby()
+        if inside and IsControlJustReleased(0, 38) then OpenShop() end
+    end
 end
 
 local function refresh(open)
