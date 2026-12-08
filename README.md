@@ -1,6 +1,6 @@
-# cv_uglysweaters
+# Ugly Sweaters
 
-An ugly Christmas sweater workshop for FiveM, by CodeVault.
+An ugly Christmas sweater workshop for FiveM.
 
 Players buy blank sweaters at a pop-up stand in Legion Square, paint their own design and watch it update live on their character, then knit it into an item. Every design gets its own picture in the inventory. Knit copies from My Designs and hand them out to your crew.
 
