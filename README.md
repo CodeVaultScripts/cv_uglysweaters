@@ -1,6 +1,6 @@
 # Ugly Sweaters
 
-Free ugly Christmas sweater script for FiveM.
+Free ugly Christmas sweater script for FiveM by CodeVault.
 
 Discord: https://discord.gg/yXC4E3wVCW
 
