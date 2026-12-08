@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UGLY SWEATERS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- editor -->
+<div id="editor" class="hidden">
+  <div class="snow" id="snow"></div>
+  <div class="stage" id="stage"></div>
+
+  <div class="panel" id="panel">
+    <header>
+      <div class="title"><span class="product" data-s="ui_product"></span><small class="brand">by CODE<b>VAULT</b></small></div>
+      <nav id="tabs">
+        <button data-tab="design" class="on" data-s="ui_design"></button>
+        <button data-tab="mine"><span data-s="ui_mine"></span> <em id="mineCount"></em></button>
+      </nav>
+      <div class="spacer"></div>
+      <div class="blanks"><span data-s="ui_blanks"></span><b id="blankCount">0</b></div>
+      <button class="icon" id="close" title="Close">&times;</button>
+    </header>
+
+    <section class="tab on" id="tab-design">
+      <div class="tools" id="tools"></div>
+
+      <div class="work">
+        <div class="parts" id="parts"></div>
+        <div class="canvasWrap" id="canvasWrap">
+          <canvas id="view"></canvas>
+          <canvas id="ghost"></canvas>
+        </div>
+        <div class="opts" id="opts"></div>
+      </div>
+
+      <div class="palette">
+        <div class="swatches" id="swatches"></div>
+        <label class="custom" title="Custom colour">
+          <input type="color" id="picker" value="#e2b04a">
+          <i id="customDot"></i>
+        </label>
+        <div class="sep"></div>
+        <div class="baseRow">
+          <span data-s="ui_base"></span>
+          <div class="swatches small" id="baseSwatches"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-mine">
+      <div class="grid" id="mineGrid"></div>
+    </section>
+  </div>
+
+  <div class="hint" id="hint" data-s="ui_turn"></div>
+
+  <div class="previewCard" id="previewCard">
+    <div class="pvHead" id="pvHead">
+      <span class="dot"></span><span data-s="ui_live"></span>
+      <div class="spacer"></div>
+      <div class="seg">
+        <button data-view="front" data-s="ui_front"></button>
+        <button data-view="back" data-s="ui_back"></button>
+        <button data-view="spin" class="on" data-s="ui_spin"></button>
+      </div>
+    </div>
+    <div class="pvBody" id="pvBody"></div>
+  </div>
+
+  <div class="knitCard" id="knitCard">
+    <div class="label" data-s="ui_name"></div>
+    <input type="text" id="name" maxlength="28" autocomplete="off">
+    <button class="primary big" id="knit" data-s="ui_knit"></button>
+    <div class="note" data-s="ui_knit_note"></div>
+  </div>
+</div>
+
+<!-- shop -->
+<div id="shop" class="hidden">
+  <div class="shopCard">
+    <header>
+      <div class="title"><span class="product" data-s="ui_shop_title"></span><small class="brand">by CODE<b>VAULT</b></small></div>
+      <div class="spacer"></div>
+      <button class="icon" id="shopClose" title="Close">&times;</button>
+    </header>
+    <div class="shopBody">
+      <div class="item">
+        <canvas id="blankIcon" width="96" height="96"></canvas>
+        <div class="grow">
+          <div class="nm" data-s="ui_shop_item"></div>
+          <div class="sub" data-s="ui_shop_sub"></div>
+        </div>
+        <div class="price"><b id="price">$0</b><small data-s="ui_each"></small></div>
+      </div>
+      <div class="row">
+        <div class="step" id="qtyStep">
+          <button data-d="-1">&minus;</button>
+          <input type="number" id="qty" value="1" min="1">
+          <button data-d="1">+</button>
+        </div>
+        <div class="total"><span data-s="ui_total"></span><b id="total">$0</b></div>
+      </div>
+      <button class="primary big" id="buy" data-s="ui_buy"></button>
+      <div class="money"><span id="accountLabel"></span><b id="money">$0</b></div>
+      <div class="note" data-s="ui_shop_note"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="assets/three.min.js"></script>
+<script src="preview.js"></script>
+<script src="stamps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
